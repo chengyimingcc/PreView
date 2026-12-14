@@ -1,0 +1,22 @@
+# OS & Python
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+
+# Secrets & local runtime data
+.env
+.runtime/
+integrations.json
+*.sqlite3
+
+# Local scratch, virtualenvs, caches & Chrome profiles
+work/bid-venv/
+work/build-cache/
+work/delivery-preview/
+work/final-preview/
+work/acceptance-data/
+work/initial-runtime/
+work/exports/
+work/ui-match-smoke.*/
+work/shoucai-theme.*/

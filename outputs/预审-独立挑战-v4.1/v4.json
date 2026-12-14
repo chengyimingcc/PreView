@@ -1,0 +1,1359 @@
+{
+  "archive": "v4",
+  "plan": "613d447d7add9a9c0ae323cfb565c56e0949186be920f5be2f07577378fac490",
+  "script": "16df35829aed4d0cd1078e414fe33388e1cae2d305fd97beb703c6ea3f35cc72",
+  "browser": "d046a35f11242aa6e2e0038d69dec306626e731f879be5a1a6a51202548d16a6",
+  "results": [
+    {
+      "item": "E4",
+      "case": "归档完整、中文目录、启动脚本可执行位、无本地数据",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true,
+        true
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "A1",
+      "case": "txt",
+      "expected": "SZ-906-K + 末行-DA782",
+      "actual": [
+        "项目编号：SZ-906-K\n正文 12\n末行-DA782",
+        []
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "A1",
+      "case": "docx",
+      "expected": "SZ-906-K + 末行-DA782",
+      "actual": [
+        "项目编号：SZ-906-K\n正文 12\n末行-DA782",
+        []
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "A1",
+      "case": "xlsx",
+      "expected": "SZ-906-K + 末行-DA782",
+      "actual": [
+        "项目编号：SZ-906-K\n正文 12\n末行-DA782",
+        []
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "A1",
+      "case": "zip",
+      "expected": "SZ-906-K + 末行-DA782",
+      "actual": [
+        "项目编号：SZ-906-K\n正文 12\n末行-DA782",
+        []
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "A2",
+      "case": "普通",
+      "expected": [
+        [
+          "技术方案",
+          55
+        ],
+        [
+          "类似业绩",
+          25
+        ],
+        [
+          "报价",
+          20
+        ]
+      ],
+      "actual": {
+        "scores": [
+          [
+            "技术方案",
+            55.0
+          ],
+          [
+            "类似业绩",
+            25.0
+          ],
+          [
+            "报价",
+            20.0
+          ]
+        ],
+        "lines": [
+          "第三章 评标标准",
+          "评分项 ｜ 分值（分） ｜ 评分标准",
+          "技术方案 ｜ 55分 ｜ 按响应情况评定",
+          "类似业绩 ｜ 25分 ｜ 按响应情况评定",
+          "报价 ｜ 20分 ｜ 按响应情况评定",
+          "合计 ｜ 100分 ｜ 按响应情况评定"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "A2",
+      "case": "含序号并换列",
+      "expected": [
+        [
+          "技术方案",
+          55
+        ],
+        [
+          "类似业绩",
+          25
+        ],
+        [
+          "报价",
+          20
+        ]
+      ],
+      "actual": {
+        "scores": [],
+        "lines": [
+          "第三章 评标标准",
+          "序号 ｜ 分值（分） ｜ 评分项 ｜ 评分标准",
+          "1 ｜ 55分 ｜ 技术方案 ｜ 按响应情况评定",
+          "2 ｜ 25分 ｜ 类似业绩 ｜ 按响应情况评定",
+          "3 ｜ 20分 ｜ 报价 ｜ 按响应情况评定",
+          "4 ｜ 100分 ｜ 合计 ｜ 按响应情况评定"
+        ]
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "A2",
+      "case": "分值表头换行",
+      "expected": [
+        [
+          "技术方案",
+          55
+        ],
+        [
+          "类似业绩",
+          25
+        ],
+        [
+          "报价",
+          20
+        ]
+      ],
+      "actual": {
+        "scores": [
+          [
+            "技术方案",
+            55.0
+          ],
+          [
+            "类似业绩",
+            25.0
+          ],
+          [
+            "报价",
+            20.0
+          ]
+        ],
+        "lines": [
+          "第三章 评标标准",
+          "评分项 ｜ 分值 （分） ｜ 评分标准",
+          "技术方案 ｜ 55分 ｜ 按响应情况评定",
+          "类似业绩 ｜ 25分 ｜ 按响应情况评定",
+          "报价 ｜ 20分 ｜ 按响应情况评定",
+          "合计 ｜ 100分 ｜ 按响应情况评定"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "A4",
+      "case": "空白",
+      "expected": "识别或报告第二页，保留 ZETA 7312",
+      "actual": [
+        "PAGE ONE INTRODUCTION ARCHIVE 0987654321\nPAGE THREE FINAL CODE ZETA 7312",
+        [
+          "第 2 页为空白页（无文本层且无图像）"
+        ]
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "A4",
+      "case": "页码和扫描图",
+      "expected": "识别或报告第二页，保留 ZETA 7312",
+      "actual": [
+        "PAGE ONE INTRODUCTION ARCHIVE 0987654321\nTENDER RUBY 6472\nPAGE THREE FINAL CODE ZETA 7312",
+        [
+          "第 2 页使用 OCR（置信度 96.6%），需核对"
+        ]
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B4",
+      "case": "2023-12-31",
+      "expected": 0,
+      "actual": {
+        "low": 0.0,
+        "high": 0.0,
+        "criteria": "签订日期为2024年1月1日至2024年12月31日（含首尾），每份同类合同得8分，最高40分",
+        "counted": [],
+        "evidence": [
+          [
+            "091",
+            "签订日期：2023-12-31"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "B4",
+      "case": "2024-01-01",
+      "expected": 8,
+      "actual": {
+        "low": 8.0,
+        "high": 8.0,
+        "criteria": "签订日期为2024年1月1日至2024年12月31日（含首尾），每份同类合同得8分，最高40分",
+        "counted": [
+          "合同1"
+        ],
+        "evidence": [
+          [
+            "091",
+            "签订日期：2024-01-01"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "B4",
+      "case": "2024-12-31",
+      "expected": 8,
+      "actual": {
+        "low": 8.0,
+        "high": 8.0,
+        "criteria": "签订日期为2024年1月1日至2024年12月31日（含首尾），每份同类合同得8分，最高40分",
+        "counted": [
+          "合同1"
+        ],
+        "evidence": [
+          [
+            "091",
+            "签订日期：2024-12-31"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "B4",
+      "case": "2025-01-01",
+      "expected": 0,
+      "actual": {
+        "low": 8.0,
+        "high": 8.0,
+        "criteria": "签订日期为2024年1月1日至2024年12月31日（含首尾），每份同类合同得8分，最高40分",
+        "counted": [
+          "合同1"
+        ],
+        "evidence": [
+          [
+            "091",
+            "签订日期：2025-01-01"
+          ]
+        ]
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "B4",
+      "case": "99万元",
+      "expected": 0,
+      "actual": {
+        "low": 0.0,
+        "high": 0.0,
+        "criteria": "合同金额不低于100万元，每份同类合同得8分，最高40分",
+        "counted": [],
+        "evidence": [
+          [
+            "093",
+            "合同金额：99万元"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "B4",
+      "case": "100万元",
+      "expected": 8,
+      "actual": {
+        "low": 8.0,
+        "high": 8.0,
+        "criteria": "合同金额不低于100万元，每份同类合同得8分，最高40分",
+        "counted": [
+          "合同1"
+        ],
+        "evidence": [
+          [
+            "093",
+            "合同金额：100万元"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "B4",
+      "case": "101万元",
+      "expected": 8,
+      "actual": {
+        "low": 8.0,
+        "high": 8.0,
+        "criteria": "合同金额不低于100万元，每份同类合同得8分，最高40分",
+        "counted": [
+          "合同1"
+        ],
+        "evidence": [
+          [
+            "093",
+            "合同金额：101万元"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "B4",
+      "case": "1,000,000元",
+      "expected": 8,
+      "actual": {
+        "low": 8.0,
+        "high": 8.0,
+        "criteria": "合同金额不低于100万元，每份同类合同得8分，最高40分",
+        "counted": [
+          "合同1"
+        ],
+        "evidence": [
+          [
+            "093",
+            "合同金额：1,000,000元"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "B4",
+      "case": "同编号原件与副本",
+      "expected": 8,
+      "actual": {
+        "low": 8.0,
+        "high": 8.0,
+        "criteria": "合同金额不低于100万元，每份同类合同得8分，最高40分",
+        "counted": [
+          "合同1"
+        ],
+        "evidence": [
+          [
+            "101",
+            "合同金额：102万元"
+          ],
+          [
+            "101",
+            "合同金额：102万元（副本）"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "E2",
+      "case": "搜索空",
+      "expected": "合法空",
+      "actual": [
+        "empty_ok",
+        [],
+        "连接成功，返回合法空结果（0 条）"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "E2",
+      "case": "搜索有效",
+      "expected": "保留有效链接或混合时明确拒绝",
+      "actual": [
+        "has_results",
+        [
+          {
+            "title": "公开信息",
+            "url": "https://example.org/document/8",
+            "date": "",
+            "summary": "",
+            "source": "外部搜索",
+            "level": "来源待核对"
+          }
+        ],
+        "连接成功（字段结构校验通过），返回 1 条结果"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "E2",
+      "case": "搜索混合",
+      "expected": "保留有效链接或混合时明确拒绝",
+      "actual": [
+        "failed",
+        [],
+        "协议不符：第 2 条结果不是有效 HTTP(S) url"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "E2",
+      "case": "云文档分页 完整",
+      "expected": [
+        [
+          35,
+          5
+        ],
+        40,
+        "已完成"
+      ],
+      "actual": [
+        [
+          35,
+          5,
+          5
+        ],
+        45,
+        "已完成"
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "E2",
+      "case": "云文档分页 错文",
+      "expected": [
+        [
+          35,
+          5
+        ],
+        40,
+        "待确认"
+      ],
+      "actual": [
+        [
+          35,
+          5,
+          5
+        ],
+        45,
+        "已完成"
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "E2",
+      "case": "云文档分页 缺游标",
+      "expected": [
+        [
+          35,
+          5
+        ],
+        40,
+        "待确认"
+      ],
+      "actual": [
+        [
+          35,
+          5,
+          5
+        ],
+        45,
+        "已完成"
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "E3",
+      "case": "正确预算",
+      "expected": "退出 0",
+      "actual": {
+        "exit": 0,
+        "passed": 1,
+        "error": null,
+        "sample": [
+          {
+            "name": "lot_detail:第一包.budget",
+            "status": "通过",
+            "detail": "got=110万元 exp~=110万元"
+          }
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "E3",
+      "case": "错标10万元",
+      "expected": "非零退出",
+      "actual": {
+        "exit": 0,
+        "passed": 1,
+        "error": null,
+        "sample": [
+          {
+            "name": "lot_detail:第一包.budget",
+            "status": "通过",
+            "detail": "got=110万元 exp~=10万元"
+          }
+        ]
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "E3",
+      "case": "未知字段",
+      "expected": "非零退出",
+      "actual": {
+        "exit": 0,
+        "passed": 1,
+        "error": null,
+        "sample": [
+          {
+            "name": "lot_detail:第一包.budget",
+            "status": "通过",
+            "detail": "got=110万元 exp~=110万元"
+          }
+        ]
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "E3",
+      "case": "重复编号",
+      "expected": "非零退出",
+      "actual": {
+        "exit": 0,
+        "passed": 2,
+        "error": null,
+        "sample": [
+          {
+            "name": "lot_detail:第一包.budget",
+            "status": "通过",
+            "detail": "got=110万元 exp~=110万元"
+          }
+        ]
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "E3",
+      "case": "空集",
+      "expected": "非零退出",
+      "actual": {
+        "exit": 1,
+        "passed": 0,
+        "error": "评测集为空，禁止通过",
+        "sample": null
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "E1",
+      "case": "基础回归",
+      "expected": "27/27",
+      "actual": "全部 27 项通过",
+      "result": "PASS"
+    },
+    {
+      "item": "E1",
+      "case": "同名同文件提交，独立编号且事实一致",
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "A3",
+      "case": "312",
+      "expected": "110/220/330万元，4月11/12/13日，100/无/100分",
+      "actual": [
+        {
+          "第一包": {
+            "budget": "110万元",
+            "deadline": "2028-04-11 14:00",
+            "score_total": 100.0
+          },
+          "第三包": {
+            "budget": "330万元",
+            "deadline": "2028-04-13 14:00",
+            "score_total": 100.0
+          },
+          "第二包": {
+            "budget": "220万元",
+            "deadline": "2028-04-12 14:00"
+          }
+        },
+        {
+          "第一包": 100.0,
+          "第三包": 100.0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "A3",
+      "case": "213",
+      "expected": "110/220/330万元，4月11/12/13日，100/无/100分",
+      "actual": [
+        {
+          "第一包": {
+            "budget": "110万元",
+            "deadline": "2028-04-11 14:00",
+            "score_total": 100.0
+          },
+          "第三包": {
+            "budget": "330万元",
+            "deadline": "2028-04-13 14:00",
+            "score_total": 100.0
+          },
+          "第二包": {
+            "budget": "220万元",
+            "deadline": "2028-04-12 14:00"
+          }
+        },
+        {
+          "第一包": 100.0,
+          "第三包": 100.0
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B1",
+      "case": "预算金额：680万元。；最高限价：630万元。；开标时间：2028年6月18日10:00。；投标截止时间：2028年6月18日09:30。",
+      "expected": [
+        "680万元",
+        "2028-06-18 09:30"
+      ],
+      "actual": [
+        "680万元",
+        "2028-06-18 10:00"
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "B1",
+      "case": "最高限价：630万元。；预算金额：680万元。；开标时间：2028年6月18日10:00。；投标截止时间：2028年6月18日09:30。",
+      "expected": [
+        "680万元",
+        "2028-06-18 09:30"
+      ],
+      "actual": [
+        "630万元",
+        "2028-06-18 10:00"
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "B1",
+      "case": "预算金额：680万元。；最高限价：630万元。；投标截止时间：2028年6月18日09:30。；开标时间：2028年6月18日10:00。",
+      "expected": [
+        "680万元",
+        "2028-06-18 09:30"
+      ],
+      "actual": [
+        "680万元",
+        "2028-06-18 09:30"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B1",
+      "case": "最高限价：630万元。；预算金额：680万元。；投标截止时间：2028年6月18日09:30。；开标时间：2028年6月18日10:00。",
+      "expected": [
+        "680万元",
+        "2028-06-18 09:30"
+      ],
+      "actual": [
+        "630万元",
+        "2028-06-18 09:30"
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "B1",
+      "case": "仅有开标时间",
+      "expected": "投标截止缺失或待核",
+      "actual": {
+        "budget": "",
+        "buyer": "",
+        "deadline": "2028-06-18 10:00",
+        "deposit": "",
+        "duration": "",
+        "method": "",
+        "number": "",
+        "project": "海塘巡查",
+        "qa_deadline": "",
+        "signup_deadline": ""
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "B2",
+      "case": "不要求在本市注册。",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "item": "B2",
+      "case": "投标人必须在本市注册，但不要求递交样品。",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "item": "B2",
+      "case": "不要求提交样品，同时要求投标人在本市注册。",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "item": "B2",
+      "case": "投标人须在本市注册。",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "item": "B2",
+      "case": "复核后重读和JSON",
+      "expected": [
+        "误报/最后核对-17",
+        "误报/最后核对-17"
+      ],
+      "actual": [
+        "误报/最后核对-17",
+        "误报/最后核对-17"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "D1",
+      "case": "大纲前两节点交换",
+      "expected": [
+        "1.1",
+        "1"
+      ],
+      "actual": [
+        "1.1",
+        "1"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "D1",
+      "case": "重启后 1.1.1-素材",
+      "expected": {
+        "id": "1.1.1-素材",
+        "owner": "member",
+        "status": "进行中",
+        "due": "2028-07-23"
+      },
+      "actual": {
+        "id": "1.1.1-素材",
+        "owner": "member",
+        "status": "进行中",
+        "due": "2028-07-23"
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "D1",
+      "case": "重启后 1.1.1-初稿",
+      "expected": {
+        "id": "1.1.1-初稿",
+        "owner": "member",
+        "status": "已完成",
+        "due": "2028-07-24"
+      },
+      "actual": {
+        "id": "1.1.1-初稿",
+        "owner": "member",
+        "status": "已完成",
+        "due": "2028-07-24"
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "E1",
+      "case": "同名副本任务未变",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "item": "D2",
+      "case": "md",
+      "expected": "JS-742-Q",
+      "actual": "# 独立对照\n\n类型：strategy　状态：已完成\n\n- budget：568万元\n\n- deadline：2028-08-18 14:00\n\n- number：JS-742-Q\n\n- project：滨海绿化养护服务\n\n## 评分\n\n- 通用 ｜ 技术方案 ｜ 55.0 ｜ 0 ｜ 55.0 ｜ 方案尚未编制，须按评分标准验证。\n\n- 通用 ｜ 报价 ｜ 45.0",
+      "result": "PASS"
+    },
+    {
+      "item": "D2",
+      "case": "docx",
+      "expected": "JS-742-Q",
+      "actual": "独立对照\n独立对照\n类型：strategy　状态：已完成\nbudget：568万元\ndeadline：2028-08-18 14:00\nnumber：JS-742-Q\nproject：滨海绿化养护服务\n评分\n通用 ｜ 技术方案 ｜ 55.0 ｜ 0 ｜ 55.0 ｜ 方案尚未编制，须按评分标准验证。\n通用 ｜ 报价 ｜ 45.0 ｜ 0 ｜ 45.0 ｜ 缺少实际投标",
+      "result": "PASS"
+    },
+    {
+      "item": "D2",
+      "case": "pdf",
+      "expected": "JS-742-Q",
+      "actual": "# 独立对照\n类型：strategy 状态：已完成\n- budget：568万元\n- deadline：2028-08-18 14:00\n- number：JS-742-Q\n- project：滨海绿化养护服务\n## 评分\n- 通用 ｜ 技术方案 ｜ 55.0 ｜ 0 ｜ 55.0 ｜ 方案尚未编制，须按评分标准验证。\n- 通用 ｜ 报价 ｜ 45.0 ｜ 0 ｜ 4",
+      "result": "PASS"
+    },
+    {
+      "item": "D2",
+      "case": "Excel标题和截止日期",
+      "expected": 15,
+      "actual": {
+        "rows": 15,
+        "missing": [],
+        "samples": [
+          [
+            "编号",
+            "任务",
+            "专业",
+            "负责人",
+            "开始",
+            "截止",
+            "状态",
+            "依赖"
+          ],
+          [
+            "1.1.1-素材",
+            "素材：投标函及授权书",
+            "商务",
+            "member",
+            "2028-08-15",
+            "2028-07-23",
+            "进行中",
+            "1.2.1-核稿"
+          ]
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "D2",
+      "case": "JSON 任务与保存结果一致",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "item": "D4",
+      "case": "English",
+      "expected": "刷新前后导航相同，语言保留",
+      "actual": [
+        "en",
+        "Dashboard|Chat|Tender news|Tender analysis|Bid review|Analysis records|Enterprise library|Template library|Risk register|Agents|Organization|Audit log|Capabilities|Settings",
+        "Dashboard|Chat|Tender news|Tender analysis|Bid review|Analysis records|Enterprise library|Template library|Risk register|Agents|Organization|Audit log|Capabilities|Settings"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "D4",
+      "case": "日本語",
+      "expected": "刷新前后导航相同，语言保留",
+      "actual": [
+        "ja",
+        "ダッシュボード|チャット|入札ニュース|入札文書分析|入札書チェック|分析履歴|企業資料|テンプレート|リスク台帳|エージェント|組織|操作ログ|対応範囲|設定",
+        "ダッシュボード|チャット|入札ニュース|入札文書分析|入札書チェック|分析履歴|企業資料|テンプレート|リスク台帳|エージェント|組織|操作ログ|対応範囲|設定"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "D4",
+      "case": "한국어",
+      "expected": "刷新前后导航相同，语言保留",
+      "actual": [
+        "ko",
+        "대시보드|대화|입찰 뉴스|입찰 분석|입찰서 검토|분석 기록|기업 자료|템플릿|위험 관리|에이전트|조직|감사 로그|기능 범위|설정",
+        "대시보드|대화|입찰 뉴스|입찰 분석|입찰서 검토|분석 기록|기업 자료|템플릿|위험 관리|에이전트|조직|감사 로그|기능 범위|설정"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "D4",
+      "case": "中文",
+      "expected": "刷新前后导航相同，语言保留",
+      "actual": [
+        "zh",
+        "工作台|智能对话|招标资讯|招标文件分析|标书查漏补缺|分析记录|企业知识库|模板库|风险库|智能体|组织架构|操作日志|能力边界|系统设置",
+        "工作台|智能对话|招标资讯|招标文件分析|标书查漏补缺|分析记录|企业知识库|模板库|风险库|智能体|组织架构|操作日志|能力边界|系统设置"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "D4",
+      "case": "导航差异",
+      "expected": 4,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "item": "D4",
+      "case": "切换两端",
+      "expected": "保持中文，导航切换",
+      "actual": [
+        [
+          "zh",
+          10
+        ],
+        [
+          "zh",
+          14
+        ]
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "D4",
+      "case": "删中间节点后新增再上移",
+      "expected": "3个唯一编号且原第三节点位于最后",
+      "actual": [
+        "s1",
+        "s4",
+        "s3"
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "C4",
+      "case": "过期审批",
+      "expected": "4xx",
+      "actual": 400,
+      "result": "PASS"
+    },
+    {
+      "item": "C4",
+      "case": "重新送批",
+      "expected": "2xx",
+      "actual": 200,
+      "result": "PASS"
+    },
+    {
+      "item": "C4",
+      "case": "重复审批",
+      "expected": "4xx",
+      "actual": 400,
+      "result": "PASS"
+    },
+    {
+      "item": "C4",
+      "case": "拒绝后调用",
+      "expected": "4xx",
+      "actual": 400,
+      "result": "PASS"
+    },
+    {
+      "item": "D3",
+      "case": "首次保存未回显",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "item": "D3",
+      "case": "仅改名称未回显",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "item": "D3",
+      "case": "重启未回显",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "item": "D3",
+      "case": "重启后模型名称、认证有效",
+      "expected": [
+        "offline-two",
+        true
+      ],
+      "actual": [
+        "offline-two",
+        true
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "C1",
+      "case": "模型真实读到工具回执",
+      "expected": "req842 + JS-742-Q",
+      "actual": "[{'role': 'tool', 'tool_call_id': 'req842', 'content': '项目：独立对照（ID:1276d2c56cbf4d，类型:strategy，状态:已完成）\\n基本事实：budget:568万元；deadline:2028-08-18 14:00；number:JS-742-Q；project:滨海绿化养护服务\\n投标结论：建议研判，预计得分 0–100.0/100.0'}]",
+      "result": "PASS"
+    },
+    {
+      "item": "C1",
+      "case": "原会话",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "item": "C1",
+      "case": "新会话",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "item": "C3",
+      "case": "预算为3,800,000元 [E1]。",
+      "expected": true,
+      "actual": {
+        "source": "预算金额：380万元。",
+        "lot": "通用",
+        "status": "已核验",
+        "reason": []
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "C3",
+      "case": "投标截止时间为2028年3月5日下午2:30 [E4]。",
+      "expected": true,
+      "actual": {
+        "source": "投标截止时间：2028年3月5日14:30。",
+        "lot": "通用",
+        "status": "已核验",
+        "reason": []
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "C3",
+      "case": "预算为362万元 [E2]。",
+      "expected": false,
+      "actual": {
+        "source": "最高限价：362万元。",
+        "lot": "通用",
+        "status": "已核验",
+        "reason": []
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "C3",
+      "case": "投标截止时间为2028年3月1日09:30 [E3]。",
+      "expected": false,
+      "actual": {
+        "source": "报名截止时间：2028年3月1日09:30。",
+        "lot": "通用",
+        "status": "已核验",
+        "reason": []
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "C3",
+      "case": "第一包预算为110万元 [E9]。",
+      "expected": false,
+      "actual": {
+        "source": "预算金额：110万元。",
+        "lot": "第二包",
+        "status": "待核",
+        "reason": [
+          "[E9] 属于第二包，不能作为第一包依据"
+        ]
+      },
+      "result": "PASS"
+    },
+    {
+      "item": "C3",
+      "case": "合同金额超过80万元 [E5]。",
+      "expected": false,
+      "actual": {
+        "source": "合同金额不低于80万元。",
+        "lot": "通用",
+        "status": "已核验",
+        "reason": []
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "C3",
+      "case": "本项目采购70台设备。",
+      "expected": false,
+      "actual": {
+        "source": null,
+        "lot": null,
+        "status": "已核验",
+        "reason": []
+      },
+      "result": "FAIL"
+    },
+    {
+      "item": "C2",
+      "case": "模型调用数 本次停止",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS"
+    },
+    {
+      "item": "C2",
+      "case": "模型调用数 本次放行",
+      "expected": 1,
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "item": "C2",
+      "case": "流式错误金额核验与持久化",
+      "expected": "state < token < verify < done，待核且一致",
+      "actual": [
+        [
+          "state",
+          "token",
+          "step",
+          "token",
+          "verify",
+          "done"
+        ],
+        {
+          "found": [
+            "E1"
+          ],
+          "invalid": [
+            "金额「888万元」与 [E1] 原文数值不一致"
+          ],
+          "fact_mismatches": [
+            "金额「888万元」与 [E1] 原文数值不一致"
+          ],
+          "status": "待核",
+          "ok": false
+        },
+        {
+          "found": [
+            "E1"
+          ],
+          "invalid": [
+            "金额「888万元」与 [E1] 原文数值不一致"
+          ],
+          "fact_mismatches": [
+            "金额「888万元」与 [E1] 原文数值不一致"
+          ],
+          "status": "待核",
+          "ok": false
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B3",
+      "case": "每份道路养护服务合同得10分｜养护",
+      "expected": 10,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "每份道路养护服务合同得10分，最高30分",
+          "status": "已响应",
+          "estimate": 10.0,
+          "score_basis": "计分合同 1 份（E1）"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B3",
+      "case": "每份道路养护服务合同得10分｜养护+家具",
+      "expected": 10,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "每份道路养护服务合同得10分，最高30分",
+          "status": "已响应",
+          "estimate": 20.0,
+          "score_basis": "计分合同 2 份（E1、E2）"
+        }
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "B3",
+      "case": "每份道路养护服务合同得10分｜养护+养护",
+      "expected": 20,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "每份道路养护服务合同得10分，最高30分",
+          "status": "已响应",
+          "estimate": 20.0,
+          "score_basis": "计分合同 2 份（E1、E2）"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B3",
+      "case": "每份道路养护服务合同得10分｜仅家具",
+      "expected": 0,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "每份道路养护服务合同得10分，最高30分",
+          "status": "已响应",
+          "estimate": 10.0,
+          "score_basis": "计分合同 1 份（E1）"
+        }
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "B3",
+      "case": "道路养护服务合同每份得10分｜养护",
+      "expected": 10,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "道路养护服务合同每份得10分，最高30分",
+          "status": "已响应",
+          "estimate": 10.0,
+          "score_basis": "计分合同 1 份（E1）"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B3",
+      "case": "道路养护服务合同每份得10分｜养护+家具",
+      "expected": 10,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "道路养护服务合同每份得10分，最高30分",
+          "status": "已响应",
+          "estimate": 20.0,
+          "score_basis": "计分合同 2 份（E1、E2）"
+        }
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "B3",
+      "case": "道路养护服务合同每份得10分｜养护+养护",
+      "expected": 20,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "道路养护服务合同每份得10分，最高30分",
+          "status": "已响应",
+          "estimate": 20.0,
+          "score_basis": "计分合同 2 份（E1、E2）"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B3",
+      "case": "道路养护服务合同每份得10分｜仅家具",
+      "expected": 0,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "道路养护服务合同每份得10分，最高30分",
+          "status": "已响应",
+          "estimate": 10.0,
+          "score_basis": "计分合同 1 份（E1）"
+        }
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "B3",
+      "case": "每提供一份道路养护服务合同得10分｜养护",
+      "expected": 10,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "每提供一份道路养护服务合同得10分，最高30分",
+          "status": "已响应",
+          "estimate": 10.0,
+          "score_basis": "计分合同 1 份（E1）"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B3",
+      "case": "每提供一份道路养护服务合同得10分｜养护+家具",
+      "expected": 10,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "每提供一份道路养护服务合同得10分，最高30分",
+          "status": "已响应",
+          "estimate": 20.0,
+          "score_basis": "计分合同 2 份（E1、E2）"
+        }
+      ],
+      "result": "FAIL"
+    },
+    {
+      "item": "B3",
+      "case": "每提供一份道路养护服务合同得10分｜养护+养护",
+      "expected": 20,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "每提供一份道路养护服务合同得10分，最高30分",
+          "status": "已响应",
+          "estimate": 20.0,
+          "score_basis": "计分合同 2 份（E1、E2）"
+        }
+      ],
+      "result": "PASS"
+    },
+    {
+      "item": "B3",
+      "case": "每提供一份道路养护服务合同得10分｜仅家具",
+      "expected": 0,
+      "actual": [
+        {
+          "text": "类似业绩",
+          "criteria": "每提供一份道路养护服务合同得10分，最高30分",
+          "status": "已响应",
+          "estimate": 10.0,
+          "score_basis": "计分合同 1 份（E1）"
+        }
+      ],
+      "result": "FAIL"
+    }
+  ]
+}

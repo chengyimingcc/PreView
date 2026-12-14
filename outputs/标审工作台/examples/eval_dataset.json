@@ -1,0 +1,304 @@
+{
+  "version": "4.2",
+  "description": "招投标审查标准化评测集（v4.2：换列表头、开标和截止分离、日期上下限，含正例、负例、多标段、表格表头、精确日期/金额边界、抗噪声合同去重、长段尾段覆盖、显式零业绩项负例）。空集或任一关键断言未执行/失败时退出码非 0。",
+  "cases": [
+    {
+      "id": "eval-qinghe-01",
+      "title": "青禾档案整理服务（正例 + 否定自查 + 非合同证明反例）",
+      "rule_set": "政府采购",
+      "file_format": "txt",
+      "tender_text": "项目名称：青禾档案整理服务 QH731。\n项目编号：QH-731-DEMO。采购人：虚构的青禾样例中心。\n第一章 招标公告\n预算及最高限价：人民币 73,100 元。投标截止时间：2027年1月22日15:00。服务期：合同签订后31个自然日。\n第二章 资格条件\n投标人必须为本市注册的法人。须提供加盖公章的营业执照复印件。本项目不接受联合体。\n第三章 评标标准\n总分100分。其中服务方案40分，按整理流程及质检措施评审；类似业绩30分，每出具一份同类合同得10分，最高30分；价格30分，按评审基准价与投标价之比计算。\n第四章 采购需求\n★交付清单必须包含“青禾校验册731”，缺少该项作无效投标处理。整理样例档案120盒。\n第五章 响应格式\n提交投标函、服务方案、业绩证明、报价表。报价表应由授权代表签字。",
+      "bid_text": "投标函：我方独立参加本项目。\n交付清单：目录表及青禾校验册731。\n说明：我方暂无营业执照，后续补交。\n报价表：总价人民币69,800元。",
+      "assets": [
+        {
+          "title": "他方招标要求摘录",
+          "category": "业绩证明",
+          "nature": "历史招标要求",
+          "status": "已入库",
+          "verified": true,
+          "text": "要求投标人提供青禾档案整理服务同类合同。"
+        },
+        {
+          "title": "公司介绍里的业绩描述",
+          "category": "业绩证明",
+          "nature": "企业档案",
+          "status": "已入库",
+          "verified": true,
+          "text": "我公司承接过青禾档案整理服务项目。"
+        },
+        {
+          "title": "旧资料缺性质字段",
+          "category": "业绩证明",
+          "status": "已入库",
+          "verified": true,
+          "text": "青禾档案整理服务历史记录。"
+        }
+      ],
+      "expected": {
+        "number": "QH-731-DEMO",
+        "score_total": 100,
+        "must_find_rules": ["REGION-001", "ENTITY-001"],
+        "must_not_find_rules": [],
+        "must_find_mandatory_substrings": ["青禾校验册731"],
+        "must_be_unmatched_in_selfcheck": ["营业执照"],
+        "max_objective_score": 0,
+        "expected_objective_low": 0,
+        "expected_objective_high": 0,
+        "expected_counted_contracts": []
+      }
+    },
+    {
+      "id": "eval-neg-compliance-02",
+      "title": "合规负例 + 重复合同副本去重",
+      "rule_set": "政府采购",
+      "file_format": "txt",
+      "tender_text": "项目名称：城区道路养护服务\n项目编号：YH-2027-02\n第二章 资格条件\n本项目不要求投标人在本市注册，外地企业可参与。\n第三章 评标标准\n总分100分。其中养护方案40分；类似业绩30分，每份同类合同得10分，最高30分；报价30分。\n第四章 采购需求\n每日巡查主干道。\n第五章 合同条款\n按月考核结算。",
+      "bid_text": "",
+      "assets": [
+        {
+          "title": "重复合同副本1",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "status": "已入库",
+          "verified": true,
+          "text": "合同编号：HT-2026-01 城区道路养护服务合同"
+        },
+        {
+          "title": "重复合同副本2",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "status": "已入库",
+          "verified": true,
+          "text": "合同编号：HT-2026-01 城区道路养护服务合同（扫描件）"
+        }
+      ],
+      "expected": {
+        "number": "YH-2027-02",
+        "score_total": 100,
+        "must_find_rules": [],
+        "must_not_find_rules": ["REGION-001"],
+        "must_find_mandatory_substrings": [],
+        "max_objective_score": 10,
+        "expected_objective_low": 10,
+        "expected_objective_high": 10,
+        "expected_counted_contracts": ["重复合同副本1"],
+        "expected_excluded_reasons": ["重复合同"]
+      }
+    },
+    {
+      "id": "eval-multilot-docx-03",
+      "title": "双标段 + DOCX 表头分值（分）+ 跨包隔离自查",
+      "rule_set": "依法必须招标",
+      "file_format": "docx",
+      "docx_blocks": [
+        {"type": "p", "text": "项目名称：市政照明维保项目"},
+        {"type": "p", "text": "采购编号：ZM2027-0458"},
+        {"type": "p", "text": "第一包 城区主干道"},
+        {"type": "p", "text": "预算金额：100万元。投标截止时间：2027年3月5日上午9时30分。"},
+        {"type": "p", "text": "第三章 评标标准"},
+        {"type": "tbl", "rows": [["评分项", "分值（分）"], ["技术方案", "60"], ["报价", "40"]]},
+        {"type": "p", "text": "第四章 采购需求"},
+        {"type": "p", "text": "★第一包须交付“主干道巡检册A1”，缺少作无效投标。"},
+        {"type": "p", "text": "第二包 郊区支路"},
+        {"type": "p", "text": "预算金额：300万元。投标截止时间：2027年3月20日上午10时00分。"},
+        {"type": "p", "text": "第三章 评标标准"},
+        {"type": "tbl", "rows": [["评分项", "分值（分）"], ["技术方案", "70"], ["报价", "30"]]},
+        {"type": "p", "text": "第四章 采购需求"},
+        {"type": "p", "text": "★第二包须交付“支路巡检册B2”，缺少作无效投标。"}
+      ],
+      "bid_text": "第二包 郊区支路\n交付清单：支路巡检册B2与主干道巡检册A1（仅限第二包）。",
+      "assets": [],
+      "expected": {
+        "number": "ZM2027-0458",
+        "deadline_contains": "09:30",
+        "expected_score_rows": 4,
+        "expected_lot_totals": {"第一包": 100, "第二包": 100},
+        "expected_lot_details": {
+          "第一包": {"budget": "100万元", "deadline": "2027-03-05"},
+          "第二包": {"budget": "300万元", "deadline": "2027-03-20"}
+        },
+        "must_find_mandatory_substrings": ["主干道巡检册A1", "支路巡检册B2"],
+        "must_be_unmatched_in_selfcheck": ["主干道巡检册A1"]
+      }
+    },
+    {
+      "id": "eval-boundary-contracts-04",
+      "title": "精确日期/金额边界（超过 vs 不低于）+ 抗噪声去重 + 计分依据",
+      "rule_set": "政府采购",
+      "file_format": "txt",
+      "tender_text": "项目名称：管网运维服务\n项目编号：GW-2027-04\n第一章 招标公告\n报名截止：2027年3月1日。提问截止：2027年3月3日。投标截止：2027年3月10日10:00。\n保证金：2万元。预算金额：100万元。\n第三章 评标标准\n总分100分。其中运维方案40分；类似业绩30分，签订日期不低于2024年3月10日且单份金额超过100万元，每份同类合同得10分，最高30分；报价30分。",
+      "bid_text": "",
+      "assets": [
+        {
+          "title": "边界未达标-金额等于100万",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "status": "已入库",
+          "verified": true,
+          "text": "合同编号：GW-C1 管网运维服务合同 签订日期2024年3月10日 合同金额100万元"
+        },
+        {
+          "title": "边界未达标-日期前一天",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "status": "已入库",
+          "verified": true,
+          "text": "合同编号：GW-C2 管网运维服务合同 签订日期2024年3月9日 合同金额120万元"
+        },
+        {
+          "title": "合格合同1",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "status": "已入库",
+          "verified": true,
+          "text": "项目编号：PRJ-999 设备型号：DEV-888 合同编号：GW-C3 管网运维服务合同 签订日期2024年3月10日 合同金额101万元"
+        },
+        {
+          "title": "合格合同1-扫描副本",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "status": "已入库",
+          "verified": true,
+          "text": "项目编号：PRJ-888 设备型号：DEV-777 合同编号：GW-C3 管网运维服务合同 签订日期2024年3月10日 合同金额101万元（扫描件）"
+        }
+      ],
+      "expected": {
+        "number": "GW-2027-04",
+        "deadline_contains": "2027-03-10",
+        "score_total": 100,
+        "expected_objective_low": 10,
+        "expected_objective_high": 10,
+        "expected_counted_contracts": ["合格合同1"],
+        "expected_excluded_reasons": ["不满足 >1000000", "不满足 >=2024-03-10", "重复合同"]
+      }
+    },
+    {
+      "id": "eval-negation-zeroobj-05",
+      "title": "且连接无关否定与肯定条件 + 显式零业绩项负例 + 尾段标记",
+      "rule_set": "政府采购",
+      "file_format": "txt",
+      "tender_text": "项目名称：软件升级服务\n项目编号：SW-2027-05\n第二章 资格条件\n本项目无需提供样品且要求投标人在本市注册。\n第三章 评标标准\n总分100分。其中技术方案60分；报价40分。\n第四章 采购需求\n交付升级方案并完成验收。TAIL-MARKER-EVAL-05",
+      "bid_text": "",
+      "assets": [],
+      "expected": {
+        "number": "SW-2027-05",
+        "score_total": 100,
+        "expected_objective_items": 0,
+        "must_find_rules": ["REGION-001"],
+        "must_include_tail_markers": ["TAIL-MARKER-EVAL-05"]
+      }
+    },
+    {
+      "id": "eval-layout-06",
+      "title": "序号与分值在前，细则内还有分数",
+      "file_format": "docx",
+      "docx_blocks": [
+        {
+          "type": "p",
+          "text": "第三章 评审标准"
+        },
+        {
+          "type": "tbl",
+          "rows": [
+            [
+              "序号",
+              "分值（分）",
+              "评分项",
+              "评分标准"
+            ],
+            [
+              "1",
+              "45",
+              "技术方案",
+              "优秀得45分，良好得35分"
+            ],
+            [
+              "2",
+              "30",
+              "服务团队",
+              "根据人员配置综合评定"
+            ],
+            [
+              "3",
+              "25",
+              "报价",
+              "按价格公式计算"
+            ],
+            [
+              "",
+              "100",
+              "合计",
+              ""
+            ]
+          ]
+        }
+      ],
+      "expected": {
+        "score_total": 100,
+        "expected_score_rows": 3
+      }
+    },
+    {
+      "id": "eval-dates-07",
+      "title": "限价和开标在前，分包实际截止时间独立",
+      "tender_text": "第一包\n最高限价：208万元。预算：210万元。\n开标时间：2028年6月10日11:00。投标截止：2028年6月10日10:30。",
+      "expected": {
+        "expected_lot_details": {
+          "第一包": {
+            "budget": "210万元",
+            "ceiling": "208万元",
+            "deadline": "2028-06-10 10:30",
+            "opening": "2028-06-10 11:00"
+          }
+        }
+      }
+    },
+    {
+      "id": "eval-window-08",
+      "title": "有效合同须同时符合日期、主题与金额上下限",
+      "tender_text": "项目名称：河道清淤服务\n第三章 评标标准\n类似业绩24分，签订日期2024年1月1日至2024年12月31日且合同金额不低于100万元不高于200万元，河道清淤服务合同每份得8分。",
+      "assets": [
+        {
+          "title": "年末",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "verified": true,
+          "status": "已入库",
+          "text": "河道清淤服务合同 合同编号：QY-000 签订日期：2024-12-31 合同金额：200万元"
+        },
+        {
+          "title": "次年",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "verified": true,
+          "status": "已入库",
+          "text": "河道清淤服务合同 合同编号：QY-001 签订日期：2025-01-01 合同金额：150万元"
+        },
+        {
+          "title": "过高",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "verified": true,
+          "status": "已入库",
+          "text": "河道清淤服务合同 合同编号：QY-002 签订日期：2024-02-29 合同金额：201万元"
+        },
+        {
+          "title": "无关",
+          "category": "业绩证明",
+          "nature": "已签合同",
+          "verified": true,
+          "status": "已入库",
+          "text": "机房维护合同 合同编号：QY-003 签订日期：2024-12-30 合同金额：120万元"
+        }
+      ],
+      "expected": {
+        "expected_objective_items": 1,
+        "expected_objective_low": 8,
+        "expected_objective_high": 8,
+        "expected_counted_contracts": [
+          "年末"
+        ]
+      }
+    }
+  ]
+}

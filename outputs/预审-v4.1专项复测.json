@@ -1,0 +1,36 @@
+{
+  "v4": {
+    "archive_sha256": "7898dc6490816b35c183620fbe2c577a7ea1d78a7634cf681e4674c6c9fff2d4",
+    "tests": {
+      "test_conflicts": "FAIL",
+      "test_fields": "FAIL",
+      "test_subject": "FAIL",
+      "test_coverage": "FAIL",
+      "test_empty": "FAIL",
+      "test_incompatible_baseline": "FAIL",
+      "test_titles": "FAIL",
+      "test_asset_evidence": "ERROR",
+      "test_proof": "FAIL",
+      "test_workflow_and_chat": "FAIL",
+      "test_receipts": "FAIL"
+    },
+    "output": "test_conflicts (test_v4_fixes.Contracts.test_conflicts) ... FAIL\ntest_fields (test_v4_fixes.Contracts.test_fields) ... FAIL\ntest_subject (test_v4_fixes.Contracts.test_subject) ... \n  test_subject (test_v4_fixes.Contracts.test_subject) (subject='办公家具采购') ... FAIL\ntest_coverage (test_v4_fixes.Evaluation.test_coverage) ... FAIL\ntest_empty (test_v4_fixes.Evaluation.test_empty) ... FAIL\ntest_incompatible_baseline (test_v4_fixes.Evaluation.test_incompatible_baseline) ... FAIL\ntest_titles (test_v4_fixes.Evaluation.test_titles) ... FAIL\ntest_asset_evidence (test_v4_fixes.Verification.test_asset_evidence) ... ERROR\ntest_proof (test_v4_fixes.Verification.test_proof) ... \n  test_proof (test_v4_fixes.Verification.test_proof) (text='本项目预算为9000万元。', bound=False) ... FAIL\n  test_proof (test_v4_fixes.Verification.test_proof) (text='本项目预算为9000万。', bound=False) ... FAIL\n  test_proof (test_v4_fixes.Verification.test_proof) (text='投标截止时间11:30 [E2]。', bound=True) ... FAIL\n  test_proof (test_v4_fixes.Verification.test_proof) (text='预算为9000万元（来源：项目资料）。', bound=True) ... FAIL\n  test_proof (test_v4_fixes.Verification.test_proof) (text='投标截止时间是2027年3月10日11:30 [E2]。', bound=True) ... FAIL\n  test_proof (test_v4_fixes.Verification.test_proof) (text='投标截止日是2027年3月10日 [E3]。', bound=True) ... FAIL\n  test_proof (test_v4_fixes.Verification.test_proof) (text='预算为100万元 [E1][E4]。', bound=True) ... FAIL\ntest_workflow_and_chat (test_v4_fixes.Verification.test_workflow_and_chat) ... FAIL\ntest_receipts (test_v4_fixes.WriteRecovery.test_receipts) ... \n  test_receipts (test_v4_fixes.WriteRecovery.test_receipts) (mode='paged') ... FAIL\n  test_receipts (test_v4_fixes.WriteRecovery.test_receipts) (mode='partial') ... FAIL\n  test_receipts (test_v4_fixes.WriteRecovery.test_receipts) (mode='unreadable') ... FAIL\n  test_receipts (test_v4_fixes.WriteRecovery.test_receipts) (mode='wrong_text') ... FAIL\n  test_receipts (test_v4_fixes.WriteRecovery.test_receipts) (mode='loop') ... FAIL\n\n"
+  },
+  "v4.1": {
+    "archive_sha256": "d54035aefd2f258b39324a537949b5220c61d9357e965d2ea2da7a75f3142971",
+    "tests": {
+      "test_conflicts": "PASS",
+      "test_fields": "PASS",
+      "test_subject": "PASS",
+      "test_coverage": "PASS",
+      "test_empty": "PASS",
+      "test_incompatible_baseline": "PASS",
+      "test_titles": "PASS",
+      "test_asset_evidence": "PASS",
+      "test_proof": "PASS",
+      "test_workflow_and_chat": "PASS",
+      "test_receipts": "PASS"
+    },
+    "output": "test_conflicts (test_v4_fixes.Contracts.test_conflicts) ... ok\ntest_fields (test_v4_fixes.Contracts.test_fields) ... ok\ntest_subject (test_v4_fixes.Contracts.test_subject) ... ok\ntest_coverage (test_v4_fixes.Evaluation.test_coverage) ... ok\ntest_empty (test_v4_fixes.Evaluation.test_empty) ... ok\ntest_incompatible_baseline (test_v4_fixes.Evaluation.test_incompatible_baseline) ... ok\ntest_titles (test_v4_fixes.Evaluation.test_titles) ... ok\ntest_asset_evidence (test_v4_fixes.Verification.test_asset_evidence) ... ok\ntest_proof (test_v4_fixes.Verification.test_proof) ... ok\ntest_workflow_and_chat (test_v4_fixes.Verification.test_workflow_and_chat) ... ok\ntest_receipts (test_v4_fixes.WriteRecovery.test_receipts) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.577s\n\nOK\n"
+  }
+}

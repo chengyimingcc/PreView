@@ -1,0 +1,20 @@
+{
+  "v4": {
+    "installed": {
+      "text": "项目编号：SZ-906-K 正文 12 末行-DA782",
+      "notes": []
+    },
+    "absent": {
+      "error": "需要 LibreOffice 进行旧格式转换"
+    }
+  },
+  "v4.1": {
+    "installed": {
+      "text": "项目编号：SZ-906-K 正文 12 末行-DA782",
+      "notes": []
+    },
+    "absent": {
+      "error": "需要 LibreOffice 进行旧格式转换"
+    }
+  }
+}

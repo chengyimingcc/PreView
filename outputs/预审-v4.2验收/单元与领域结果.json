@@ -1,0 +1,873 @@
+{
+  "archive_sha256": "6119265d12246a0d0e7a88a61d7850adfc3c1c8d8aa99eb5e60e8d333d7a5801",
+  "源代码": {
+    "unit": [
+      "test_conflicts (test_v4_fixes.Contracts.test_conflicts) ... ok",
+      "test_fields (test_v4_fixes.Contracts.test_fields) ... ok",
+      "test_subject (test_v4_fixes.Contracts.test_subject) ... ok",
+      "test_coverage (test_v4_fixes.Evaluation.test_coverage) ... ok",
+      "test_empty (test_v4_fixes.Evaluation.test_empty) ... ok",
+      "test_incompatible_baseline (test_v4_fixes.Evaluation.test_incompatible_baseline) ... ok",
+      "test_titles (test_v4_fixes.Evaluation.test_titles) ... ok",
+      "test_asset_evidence (test_v4_fixes.Verification.test_asset_evidence) ... ok",
+      "test_proof (test_v4_fixes.Verification.test_proof) ... ok",
+      "test_workflow_and_chat (test_v4_fixes.Verification.test_workflow_and_chat) ... ok",
+      "test_receipts (test_v4_fixes.WriteRecovery.test_receipts) ... ok",
+      "test_amount_bounds (test_v42.Contracts.test_amount_bounds) ... ok",
+      "test_bounds_both_paths (test_v42.Contracts.test_bounds_both_paths) ... ok",
+      "test_copy_order (test_v42.Contracts.test_copy_order) ... ok",
+      "test_missing_negated (test_v42.Contracts.test_missing_negated) ... ok",
+      "test_repeated_contract_conflicts (test_v42.Contracts.test_repeated_contract_conflicts) ... ok",
+      "test_splits (test_v42.Contracts.test_splits) ... ok",
+      "test_subject_order (test_v42.Contracts.test_subject_order) ... ok",
+      "test_unit_and_open_range (test_v42.Contracts.test_unit_and_open_range) ... ok",
+      "test_lot_details (test_v42.Evaluation.test_lot_details) ... ok",
+      "test_conflicts (test_v42.Facts.test_conflicts) ... ok",
+      "test_field_equivalence (test_v42.Facts.test_field_equivalence) ... ok",
+      "test_invalid_date (test_v42.Facts.test_invalid_date) ... ok",
+      "test_joint_or_missing (test_v42.Facts.test_joint_or_missing) ... ok",
+      "test_lot_deadline_overrides (test_v42.Facts.test_lot_deadline_overrides) ... ok",
+      "test_lots (test_v42.Facts.test_lots) ... ok",
+      "test_orders (test_v42.Facts.test_orders) ... ok",
+      "test_ambiguous_rate (test_v42.FollowUp.test_ambiguous_rate) ... ok",
+      "test_empty_and_unknown_labels (test_v42.FollowUp.test_empty_and_unknown_labels) ... ok",
+      "test_end_qualifier_and_short_dates (test_v42.FollowUp.test_end_qualifier_and_short_dates) ... ok",
+      "test_incidental_mentions (test_v42.FollowUp.test_incidental_mentions) ... ok",
+      "test_manual_schedule (test_v42.FollowUp.test_manual_schedule) ... ok",
+      "test_project_id_is_not_a_year (test_v42.FollowUp.test_project_id_is_not_a_year) ... ok",
+      "test_time_and_unit_in_header (test_v42.FollowUp.test_time_and_unit_in_header) ... ok",
+      "test_column_permutations (test_v42.Tables.test_column_permutations) ... ok",
+      "test_lot_column (test_v42.Tables.test_lot_column) ... ok",
+      "test_missing_value_is_not_an_award (test_v42.Tables.test_missing_value_is_not_an_award) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 37 tests in 1.210s",
+      "",
+      "OK"
+    ],
+    "domain": {
+      "dataset_version": "4.2",
+      "package_sha256": "d54d4c42b75abe87",
+      "cases": 8,
+      "evaluated": 8,
+      "unrated": 0,
+      "unrated_cases": 0,
+      "unrated_assertions": 0,
+      "coverage_rate": "100.0% (8/8)",
+      "passed": 8,
+      "failed_cases": [],
+      "rule_recall": "100.0% (3/3)",
+      "false_positive_rate_negatives": "0.0% (0/1)",
+      "false_positive_share_of_alerts": "0.0% (0/11)",
+      "mandatory_recall": "100.0% (3/3)",
+      "quote_accuracy": "100.0% (3/3)",
+      "selfcheck_counterexample_accuracy": "100.0% (2/2)",
+      "wrong_objective_scores": 0,
+      "unprocessed_notes": [],
+      "truncation_notes": [],
+      "details": [
+        {
+          "id": "eval-qinghe-01",
+          "title": "青禾档案整理服务（正例 + 否定自查 + 非合同证明反例）",
+          "ms": 12.3,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=QH-731-DEMO exp=QH-731-DEMO"
+            },
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "rule_hit:REGION-001",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "rule_hit:ENTITY-001",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "mandatory:青禾校验册731",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "max_objective_score",
+              "status": "通过",
+              "detail": "got_high=0.0 max=0"
+            },
+            {
+              "name": "expected_objective_low",
+              "status": "通过",
+              "detail": "got_low=0.0 exp=0"
+            },
+            {
+              "name": "expected_objective_high",
+              "status": "通过",
+              "detail": "got_high=0.0 exp=0"
+            },
+            {
+              "name": "counted_contracts",
+              "status": "通过",
+              "detail": "got=[] exp=[]"
+            },
+            {
+              "name": "selfcheck_unmatched:营业执照",
+              "status": "通过",
+              "detail": "准确判为未响应"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-neg-compliance-02",
+          "title": "合规负例 + 重复合同副本去重",
+          "ms": 1.7,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=YH-2027-02 exp=YH-2027-02"
+            },
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "rule_neg:REGION-001",
+              "status": "通过",
+              "detail": "未误报"
+            },
+            {
+              "name": "max_objective_score",
+              "status": "通过",
+              "detail": "got_high=10.0 max=10"
+            },
+            {
+              "name": "expected_objective_low",
+              "status": "通过",
+              "detail": "got_low=10.0 exp=10"
+            },
+            {
+              "name": "expected_objective_high",
+              "status": "通过",
+              "detail": "got_high=10.0 exp=10"
+            },
+            {
+              "name": "counted_contracts",
+              "status": "通过",
+              "detail": "got=['重复合同副本1'] exp=['重复合同副本1']"
+            },
+            {
+              "name": "excluded_reason:重复合同",
+              "status": "通过",
+              "detail": "got=['重复合同或副本已去重']"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-multilot-docx-03",
+          "title": "双标段 + DOCX 表头分值（分）+ 跨包隔离自查",
+          "ms": 20.2,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=ZM2027-0458 exp=ZM2027-0458"
+            },
+            {
+              "name": "deadline",
+              "status": "通过",
+              "detail": "got=2027-03-05 09:30 exp~=09:30"
+            },
+            {
+              "name": "score_rows",
+              "status": "通过",
+              "detail": "got=4 exp=4"
+            },
+            {
+              "name": "lot_total:第一包",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "lot_total:第二包",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "lot_detail:第一包.budget",
+              "status": "通过",
+              "detail": "got=100万元 exp=100万元"
+            },
+            {
+              "name": "lot_detail:第一包.deadline",
+              "status": "通过",
+              "detail": "got=2027-03-05 09:30 exp=2027-03-05"
+            },
+            {
+              "name": "lot_detail:第二包.budget",
+              "status": "通过",
+              "detail": "got=300万元 exp=300万元"
+            },
+            {
+              "name": "lot_detail:第二包.deadline",
+              "status": "通过",
+              "detail": "got=2027-03-20 10:00 exp=2027-03-20"
+            },
+            {
+              "name": "mandatory:主干道巡检册A1",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "mandatory:支路巡检册B2",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "selfcheck_unmatched:主干道巡检册A1",
+              "status": "通过",
+              "detail": "准确判为未响应"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-boundary-contracts-04",
+          "title": "精确日期/金额边界（超过 vs 不低于）+ 抗噪声去重 + 计分依据",
+          "ms": 1.4,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=GW-2027-04 exp=GW-2027-04"
+            },
+            {
+              "name": "deadline",
+              "status": "通过",
+              "detail": "got=2027-03-10 10:00 exp~=2027-03-10"
+            },
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "expected_objective_low",
+              "status": "通过",
+              "detail": "got_low=10.0 exp=10"
+            },
+            {
+              "name": "expected_objective_high",
+              "status": "通过",
+              "detail": "got_high=10.0 exp=10"
+            },
+            {
+              "name": "counted_contracts",
+              "status": "通过",
+              "detail": "got=['合格合同1'] exp=['合格合同1']"
+            },
+            {
+              "name": "excluded_reason:不满足 >1000000",
+              "status": "通过",
+              "detail": "got=['合同金额 1000000 元不满足 >1000000 元', '签订日期 2024-03-09 不满足 >=2024-03-10', '重复合同或副本已去重']"
+            },
+            {
+              "name": "excluded_reason:不满足 >=2024-03-10",
+              "status": "通过",
+              "detail": "got=['合同金额 1000000 元不满足 >1000000 元', '签订日期 2024-03-09 不满足 >=2024-03-10', '重复合同或副本已去重']"
+            },
+            {
+              "name": "excluded_reason:重复合同",
+              "status": "通过",
+              "detail": "got=['合同金额 1000000 元不满足 >1000000 元', '签订日期 2024-03-09 不满足 >=2024-03-10', '重复合同或副本已去重']"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-negation-zeroobj-05",
+          "title": "且连接无关否定与肯定条件 + 显式零业绩项负例 + 尾段标记",
+          "ms": 0.4,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=SW-2027-05 exp=SW-2027-05"
+            },
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "tail_marker:TAIL-MARKER-EVAL-05",
+              "status": "通过",
+              "detail": "尾段标记已完整覆盖"
+            },
+            {
+              "name": "rule_hit:REGION-001",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "objective_items_count",
+              "status": "通过",
+              "detail": "got=0 exp=0"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-layout-06",
+          "title": "序号与分值在前，细则内还有分数",
+          "ms": 19.9,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "score_rows",
+              "status": "通过",
+              "detail": "got=3 exp=3"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-dates-07",
+          "title": "限价和开标在前，分包实际截止时间独立",
+          "ms": 0.2,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "lot_detail:第一包.budget",
+              "status": "通过",
+              "detail": "got=210万元 exp=210万元"
+            },
+            {
+              "name": "lot_detail:第一包.ceiling",
+              "status": "通过",
+              "detail": "got=208万元 exp=208万元"
+            },
+            {
+              "name": "lot_detail:第一包.deadline",
+              "status": "通过",
+              "detail": "got=2028-06-10 10:30 exp=2028-06-10 10:30"
+            },
+            {
+              "name": "lot_detail:第一包.opening",
+              "status": "通过",
+              "detail": "got=2028-06-10 11:00 exp=2028-06-10 11:00"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-window-08",
+          "title": "有效合同须同时符合日期、主题与金额上下限",
+          "ms": 6.7,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "objective_items_count",
+              "status": "通过",
+              "detail": "got=1 exp=1"
+            },
+            {
+              "name": "expected_objective_low",
+              "status": "通过",
+              "detail": "got_low=8.0 exp=8"
+            },
+            {
+              "name": "expected_objective_high",
+              "status": "通过",
+              "detail": "got_high=8.0 exp=8"
+            },
+            {
+              "name": "counted_contracts",
+              "status": "通过",
+              "detail": "got=['年末'] exp=['年末']"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        }
+      ]
+    }
+  },
+  "解压包": {
+    "unit": [
+      "test_conflicts (test_v4_fixes.Contracts.test_conflicts) ... ok",
+      "test_fields (test_v4_fixes.Contracts.test_fields) ... ok",
+      "test_subject (test_v4_fixes.Contracts.test_subject) ... ok",
+      "test_coverage (test_v4_fixes.Evaluation.test_coverage) ... ok",
+      "test_empty (test_v4_fixes.Evaluation.test_empty) ... ok",
+      "test_incompatible_baseline (test_v4_fixes.Evaluation.test_incompatible_baseline) ... ok",
+      "test_titles (test_v4_fixes.Evaluation.test_titles) ... ok",
+      "test_asset_evidence (test_v4_fixes.Verification.test_asset_evidence) ... ok",
+      "test_proof (test_v4_fixes.Verification.test_proof) ... ok",
+      "test_workflow_and_chat (test_v4_fixes.Verification.test_workflow_and_chat) ... ok",
+      "test_receipts (test_v4_fixes.WriteRecovery.test_receipts) ... ok",
+      "test_amount_bounds (test_v42.Contracts.test_amount_bounds) ... ok",
+      "test_bounds_both_paths (test_v42.Contracts.test_bounds_both_paths) ... ok",
+      "test_copy_order (test_v42.Contracts.test_copy_order) ... ok",
+      "test_missing_negated (test_v42.Contracts.test_missing_negated) ... ok",
+      "test_repeated_contract_conflicts (test_v42.Contracts.test_repeated_contract_conflicts) ... ok",
+      "test_splits (test_v42.Contracts.test_splits) ... ok",
+      "test_subject_order (test_v42.Contracts.test_subject_order) ... ok",
+      "test_unit_and_open_range (test_v42.Contracts.test_unit_and_open_range) ... ok",
+      "test_lot_details (test_v42.Evaluation.test_lot_details) ... ok",
+      "test_conflicts (test_v42.Facts.test_conflicts) ... ok",
+      "test_field_equivalence (test_v42.Facts.test_field_equivalence) ... ok",
+      "test_invalid_date (test_v42.Facts.test_invalid_date) ... ok",
+      "test_joint_or_missing (test_v42.Facts.test_joint_or_missing) ... ok",
+      "test_lot_deadline_overrides (test_v42.Facts.test_lot_deadline_overrides) ... ok",
+      "test_lots (test_v42.Facts.test_lots) ... ok",
+      "test_orders (test_v42.Facts.test_orders) ... ok",
+      "test_ambiguous_rate (test_v42.FollowUp.test_ambiguous_rate) ... ok",
+      "test_empty_and_unknown_labels (test_v42.FollowUp.test_empty_and_unknown_labels) ... ok",
+      "test_end_qualifier_and_short_dates (test_v42.FollowUp.test_end_qualifier_and_short_dates) ... ok",
+      "test_incidental_mentions (test_v42.FollowUp.test_incidental_mentions) ... ok",
+      "test_manual_schedule (test_v42.FollowUp.test_manual_schedule) ... ok",
+      "test_project_id_is_not_a_year (test_v42.FollowUp.test_project_id_is_not_a_year) ... ok",
+      "test_time_and_unit_in_header (test_v42.FollowUp.test_time_and_unit_in_header) ... ok",
+      "test_column_permutations (test_v42.Tables.test_column_permutations) ... ok",
+      "test_lot_column (test_v42.Tables.test_lot_column) ... ok",
+      "test_missing_value_is_not_an_award (test_v42.Tables.test_missing_value_is_not_an_award) ... ok",
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 37 tests in 1.198s",
+      "",
+      "OK"
+    ],
+    "domain": {
+      "dataset_version": "4.2",
+      "package_sha256": "d54d4c42b75abe87",
+      "cases": 8,
+      "evaluated": 8,
+      "unrated": 0,
+      "unrated_cases": 0,
+      "unrated_assertions": 0,
+      "coverage_rate": "100.0% (8/8)",
+      "passed": 8,
+      "failed_cases": [],
+      "rule_recall": "100.0% (3/3)",
+      "false_positive_rate_negatives": "0.0% (0/1)",
+      "false_positive_share_of_alerts": "0.0% (0/11)",
+      "mandatory_recall": "100.0% (3/3)",
+      "quote_accuracy": "100.0% (3/3)",
+      "selfcheck_counterexample_accuracy": "100.0% (2/2)",
+      "wrong_objective_scores": 0,
+      "unprocessed_notes": [],
+      "truncation_notes": [],
+      "details": [
+        {
+          "id": "eval-qinghe-01",
+          "title": "青禾档案整理服务（正例 + 否定自查 + 非合同证明反例）",
+          "ms": 11.7,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=QH-731-DEMO exp=QH-731-DEMO"
+            },
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "rule_hit:REGION-001",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "rule_hit:ENTITY-001",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "mandatory:青禾校验册731",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "max_objective_score",
+              "status": "通过",
+              "detail": "got_high=0.0 max=0"
+            },
+            {
+              "name": "expected_objective_low",
+              "status": "通过",
+              "detail": "got_low=0.0 exp=0"
+            },
+            {
+              "name": "expected_objective_high",
+              "status": "通过",
+              "detail": "got_high=0.0 exp=0"
+            },
+            {
+              "name": "counted_contracts",
+              "status": "通过",
+              "detail": "got=[] exp=[]"
+            },
+            {
+              "name": "selfcheck_unmatched:营业执照",
+              "status": "通过",
+              "detail": "准确判为未响应"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-neg-compliance-02",
+          "title": "合规负例 + 重复合同副本去重",
+          "ms": 1.5,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=YH-2027-02 exp=YH-2027-02"
+            },
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "rule_neg:REGION-001",
+              "status": "通过",
+              "detail": "未误报"
+            },
+            {
+              "name": "max_objective_score",
+              "status": "通过",
+              "detail": "got_high=10.0 max=10"
+            },
+            {
+              "name": "expected_objective_low",
+              "status": "通过",
+              "detail": "got_low=10.0 exp=10"
+            },
+            {
+              "name": "expected_objective_high",
+              "status": "通过",
+              "detail": "got_high=10.0 exp=10"
+            },
+            {
+              "name": "counted_contracts",
+              "status": "通过",
+              "detail": "got=['重复合同副本1'] exp=['重复合同副本1']"
+            },
+            {
+              "name": "excluded_reason:重复合同",
+              "status": "通过",
+              "detail": "got=['重复合同或副本已去重']"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-multilot-docx-03",
+          "title": "双标段 + DOCX 表头分值（分）+ 跨包隔离自查",
+          "ms": 19.8,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=ZM2027-0458 exp=ZM2027-0458"
+            },
+            {
+              "name": "deadline",
+              "status": "通过",
+              "detail": "got=2027-03-05 09:30 exp~=09:30"
+            },
+            {
+              "name": "score_rows",
+              "status": "通过",
+              "detail": "got=4 exp=4"
+            },
+            {
+              "name": "lot_total:第一包",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "lot_total:第二包",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "lot_detail:第一包.budget",
+              "status": "通过",
+              "detail": "got=100万元 exp=100万元"
+            },
+            {
+              "name": "lot_detail:第一包.deadline",
+              "status": "通过",
+              "detail": "got=2027-03-05 09:30 exp=2027-03-05"
+            },
+            {
+              "name": "lot_detail:第二包.budget",
+              "status": "通过",
+              "detail": "got=300万元 exp=300万元"
+            },
+            {
+              "name": "lot_detail:第二包.deadline",
+              "status": "通过",
+              "detail": "got=2027-03-20 10:00 exp=2027-03-20"
+            },
+            {
+              "name": "mandatory:主干道巡检册A1",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "mandatory:支路巡检册B2",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "selfcheck_unmatched:主干道巡检册A1",
+              "status": "通过",
+              "detail": "准确判为未响应"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-boundary-contracts-04",
+          "title": "精确日期/金额边界（超过 vs 不低于）+ 抗噪声去重 + 计分依据",
+          "ms": 1.2,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=GW-2027-04 exp=GW-2027-04"
+            },
+            {
+              "name": "deadline",
+              "status": "通过",
+              "detail": "got=2027-03-10 10:00 exp~=2027-03-10"
+            },
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "expected_objective_low",
+              "status": "通过",
+              "detail": "got_low=10.0 exp=10"
+            },
+            {
+              "name": "expected_objective_high",
+              "status": "通过",
+              "detail": "got_high=10.0 exp=10"
+            },
+            {
+              "name": "counted_contracts",
+              "status": "通过",
+              "detail": "got=['合格合同1'] exp=['合格合同1']"
+            },
+            {
+              "name": "excluded_reason:不满足 >1000000",
+              "status": "通过",
+              "detail": "got=['合同金额 1000000 元不满足 >1000000 元', '签订日期 2024-03-09 不满足 >=2024-03-10', '重复合同或副本已去重']"
+            },
+            {
+              "name": "excluded_reason:不满足 >=2024-03-10",
+              "status": "通过",
+              "detail": "got=['合同金额 1000000 元不满足 >1000000 元', '签订日期 2024-03-09 不满足 >=2024-03-10', '重复合同或副本已去重']"
+            },
+            {
+              "name": "excluded_reason:重复合同",
+              "status": "通过",
+              "detail": "got=['合同金额 1000000 元不满足 >1000000 元', '签订日期 2024-03-09 不满足 >=2024-03-10', '重复合同或副本已去重']"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-negation-zeroobj-05",
+          "title": "且连接无关否定与肯定条件 + 显式零业绩项负例 + 尾段标记",
+          "ms": 0.4,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "number",
+              "status": "通过",
+              "detail": "got=SW-2027-05 exp=SW-2027-05"
+            },
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "tail_marker:TAIL-MARKER-EVAL-05",
+              "status": "通过",
+              "detail": "尾段标记已完整覆盖"
+            },
+            {
+              "name": "rule_hit:REGION-001",
+              "status": "通过",
+              "detail": "命中"
+            },
+            {
+              "name": "objective_items_count",
+              "status": "通过",
+              "detail": "got=0 exp=0"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-layout-06",
+          "title": "序号与分值在前，细则内还有分数",
+          "ms": 19.9,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "score_total",
+              "status": "通过",
+              "detail": "got=100.0 exp=100"
+            },
+            {
+              "name": "score_rows",
+              "status": "通过",
+              "detail": "got=3 exp=3"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-dates-07",
+          "title": "限价和开标在前，分包实际截止时间独立",
+          "ms": 0.2,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "lot_detail:第一包.budget",
+              "status": "通过",
+              "detail": "got=210万元 exp=210万元"
+            },
+            {
+              "name": "lot_detail:第一包.ceiling",
+              "status": "通过",
+              "detail": "got=208万元 exp=208万元"
+            },
+            {
+              "name": "lot_detail:第一包.deadline",
+              "status": "通过",
+              "detail": "got=2028-06-10 10:30 exp=2028-06-10 10:30"
+            },
+            {
+              "name": "lot_detail:第一包.opening",
+              "status": "通过",
+              "detail": "got=2028-06-10 11:00 exp=2028-06-10 11:00"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        },
+        {
+          "id": "eval-window-08",
+          "title": "有效合同须同时符合日期、主题与金额上下限",
+          "ms": 7.5,
+          "status": "通过",
+          "passed": true,
+          "assertions": [
+            {
+              "name": "objective_items_count",
+              "status": "通过",
+              "detail": "got=1 exp=1"
+            },
+            {
+              "name": "expected_objective_low",
+              "status": "通过",
+              "detail": "got_low=8.0 exp=8"
+            },
+            {
+              "name": "expected_objective_high",
+              "status": "通过",
+              "detail": "got_high=8.0 exp=8"
+            },
+            {
+              "name": "counted_contracts",
+              "status": "通过",
+              "detail": "got=['年末'] exp=['年末']"
+            }
+          ],
+          "issues": [],
+          "notes": [],
+          "truncation_notes": []
+        }
+      ]
+    }
+  }
+}
